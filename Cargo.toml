@@ -5,6 +5,7 @@ authors = ["Daniel Mikusa <dan@mikusa.com>"]
 edition = "2018"
 description = "Tops logs is a tool which can be used to parse through access logs to understand usage trends and hunt for problems"
 repository = "https://github.com/dmikusa/top-logs"
+homepage = "https://github.com/dmikusa/top-logs"
 readme = "README.md"
 license = "Apache-2.0"
 keywords = ["access", "logs", "parse"]
