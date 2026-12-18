@@ -532,7 +532,7 @@ dependencies = [
 
 [[package]]
 name = "top-logs"
-version = "1.89.1"
+version = "1.90.0"
 dependencies = [
  "access_log_parser",
  "anyhow",
