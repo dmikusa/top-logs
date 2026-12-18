@@ -102,6 +102,28 @@ OPTIONS:
 
 - To drill down into a particular subset of logs, the `grep` tool is very handy. Let's say you run `top-logs` and see that there are may requests coming from a specific user agent & you want to know more about just those requests. You can `grep <user-agent> access.log > user-agent-access.log` and then run `top-logs` on just that subset of logs. This is great for drilling into other things like slow requests, request hotspots and app/host hotspots.
 
+## Releasing
+
+Releases are staged from `main` as draft GitHub releases and published manually.
+
+1. Run **Actions → Bump version** with the next semver version. The workflow
+   updates `Cargo.toml` and `Cargo.lock`, opens a signed PR as the GitHub App bot,
+   and enables squash auto-merge.
+2. Once the PR merges, the push to `main` runs cargo-dist's **Release** workflow,
+   which builds the platform archives and `top-logs.rb` and creates or updates the
+   draft release for the version in `Cargo.toml`. Later pushes to `main` keep
+   updating that draft.
+3. Review and publish the draft. Publishing creates the `v<version>` tag and runs
+   **Publish Homebrew formula**, which commits `top-logs.rb` to
+   `dmikusa/homebrew-tap`.
+4. After publishing, run **Actions → Bump version** with the next version to start
+   staging the next draft. Pushes while `Cargo.toml` still names an already
+   published version are no-ops for the release workflow.
+
+The build configuration lives in `dist-workspace.toml`; `release.yml` is
+hand-edited to stage drafts (`allow-dirty = ["ci"]`). Homebrew publishing requires
+the `HOMEBREW_TAP_TOKEN` repository secret.
+
 ## License
 
 This software is released under version 2.0 of the [Apache License](http://www.apache.org/licenses/LICENSE-2.0).
